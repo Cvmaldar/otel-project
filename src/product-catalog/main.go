@@ -306,6 +306,7 @@ func (p *productCatalog) checkProductFailure(ctx context.Context, id string) boo
 	failureEnabled, _ := client.BooleanValue(
 		ctx, "productCatalogFailure", false, openfeature.EvaluationContext{},
 	)
+
 	return failureEnabled
 }
 
@@ -315,8 +316,3 @@ func createClient(ctx context.Context, svcAddr string) (*grpc.ClientConn, error)
 		grpc.WithStatsHandler(otelgrpc.NewClientHandler()),
 	)
 }
-
-
-
-
-
